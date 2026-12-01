@@ -1,0 +1,9 @@
+# dune build output
+_build/
+*.install
+
+# local opam switch, if you ever create one
+_opam/
+
+# Advent of Code asks people not to publish their puzzle inputs
+input/
