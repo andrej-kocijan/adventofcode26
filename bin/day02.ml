@@ -3,7 +3,7 @@ let order = "roygbv"
 let program lines =
   match lines with
   | program :: _ -> String.to_seq program |> List.of_seq
-  | [] -> Seq.empty |> List.of_seq
+  | [] -> []
 
 let available lines =
   let tbl = Hashtbl.create 6 in
@@ -13,7 +13,7 @@ let available lines =
       Hashtbl.replace tbl x (n + 1));
   tbl
 
-let rec update inp pos moves =
+let update inp pos moves =
   pos := (!pos + 1) mod String.length order;
   incr moves;
   while order.[!pos] <> inp do
@@ -21,7 +21,7 @@ let rec update inp pos moves =
     incr moves
   done
 
-let newProg lines =
+let new_prog lines =
   let tbl = available lines in
   let n = String.length order in
   let count c = Hashtbl.find_opt tbl c |> Option.value ~default:0 in
@@ -34,8 +34,9 @@ let newProg lines =
     if remaining = 0 then List.rev prog
     else
       let pos = next pos in
-      Hashtbl.replace tbl order.[pos] (count order.[pos] - 1);
-      build pos (remaining - 1) (order.[pos] :: prog)
+      let c = order.[pos] in
+      Hashtbl.replace tbl c (count c - 1);
+      build pos (remaining - 1) (c :: prog)
   in
   build 0 (List.length (program lines)) []
 
@@ -48,7 +49,7 @@ let part1 lines =
 let part2 lines =
   let pos = ref 0 in
   let moves = ref 0 in
-  newProg lines |> List.iter (fun el -> update el pos moves);
+  new_prog lines |> List.iter (fun el -> update el pos moves);
   !moves
 
 let solve file =
