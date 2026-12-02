@@ -5,23 +5,18 @@
 (generate_opam_files true)
 
 (source
- (github username/reponame))
+ (github andrej-kocijan/adventofcode26))
 
-(authors "Author Name <author@example.com>")
+(authors "Andrej Kocijan <git@kocijan.net>")
 
-(maintainers "Maintainer Name <maintainer@example.com>")
-
-(license LICENSE)
-
-(documentation https://url/to/documentation)
+(license MIT)
 
 (package
  (name adventofcode26)
  (allow_empty)
- (synopsis "A short synopsis")
- (description "A longer description")
+ (synopsis "Advent of Code 2026 in OCaml")
  (depends ocaml)
  (tags
-  ("add topics" "to describe" your project)))
+  ("ocaml" "functional" "aoc" "adventofcode")))
 
 ; See the complete stanza docs at https://dune.readthedocs.io/en/stable/reference/dune-project/index.html
