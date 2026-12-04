@@ -1,4 +1,5 @@
 (executables
- (names template day01 day02 day03)
+ (names template day01 day02 day03 day04)
  (libraries adventofcode26 str)
- (flags (:standard -warn-error -a)))
+ (flags
+  (:standard -warn-error -a)))
